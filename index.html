@@ -679,6 +679,157 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .gg-item{padding-left:50px;}
   .gg-title{font-size:18px;}
 }
+
+/* ================= 免费领取顶级 · 主推醒目区块 ================= */
+.claim-sec{
+  position:relative;overflow:hidden;
+  padding:96px 0 88px;
+  background:
+    radial-gradient(760px 420px at 50% 4%, rgba(232,188,94,.16), transparent 70%),
+    linear-gradient(180deg,#0a0812,#0d0a19 45%,#0a0812);
+}
+.claim-sec::before{
+  content:"";position:absolute;left:50%;top:-10%;width:540px;height:132%;
+  transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(180deg,rgba(249,227,164,.22),rgba(232,188,94,.07) 42%,transparent 80%);
+  filter:blur(30px);
+  animation:pillarPulse 5.6s ease-in-out infinite;
+}
+@keyframes pillarPulse{
+  0%,100%{opacity:.5;transform:translateX(-50%) scaleX(1)}
+  50%{opacity:1;transform:translateX(-50%) scaleX(1.14)}
+}
+.claim-sparks{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  background-image:
+    radial-gradient(2px 2px at 10% 82%, rgba(249,227,164,.95), transparent 62%),
+    radial-gradient(2px 2px at 24% 93%, rgba(255,255,255,.8), transparent 62%),
+    radial-gradient(3px 3px at 40% 78%, rgba(232,188,94,.95), transparent 62%),
+    radial-gradient(2px 2px at 58% 90%, rgba(249,227,164,.85), transparent 62%),
+    radial-gradient(2px 2px at 72% 74%, rgba(255,255,255,.75), transparent 62%),
+    radial-gradient(3px 3px at 86% 88%, rgba(232,188,94,.9), transparent 62%);
+  animation:sparkUp 11s ease-in-out infinite;
+}
+@keyframes sparkUp{
+  0%,100%{transform:translateY(0);opacity:.55}
+  50%{transform:translateY(-46px);opacity:1}
+}
+
+.claim-card{
+  position:relative;z-index:2;overflow:hidden;
+  max-width:900px;margin:0 auto;padding:52px 48px 46px;text-align:center;
+  border-radius:22px;
+  border:1.5px solid rgba(232,188,94,.55);
+  background:
+    radial-gradient(560px 240px at 50% 0, rgba(232,188,94,.2), transparent 72%),
+    linear-gradient(165deg, rgba(40,28,10,.92), rgba(24,17,42,.94));
+  box-shadow:inset 0 0 0 1px rgba(249,227,164,.12), 0 30px 80px rgba(0,0,0,.6), 0 0 60px rgba(232,188,94,.22);
+}
+.claim-card::after{
+  content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);
+  transform:skewX(-18deg);
+  animation:shineSweep 5.6s ease-in-out infinite;
+}
+@keyframes shineSweep{0%,62%{left:-60%}100%{left:130%}}
+
+.claim-flag{
+  display:inline-block;padding:7px 20px;border-radius:999px;
+  font-size:12px;font-weight:700;letter-spacing:.28em;color:#1a1205;
+  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+  animation:flagPulse 2.2s ease-in-out infinite;
+}
+@keyframes flagPulse{
+  0%,100%{box-shadow:0 0 14px rgba(232,188,94,.45)}
+  50%{box-shadow:0 0 34px rgba(249,227,164,.85)}
+}
+
+.claim-title{margin:22px 0 0;font-family:var(--serif);font-weight:900;line-height:1.04}
+.ct-l1{
+  display:block;font-size:clamp(34px,6vw,58px);letter-spacing:.14em;
+  background:linear-gradient(100deg,#f9e3a4,#fff6d8 30%,#e8bc5e 62%,#f9e3a4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:titleGlow 3.4s ease-in-out infinite;
+}
+.ct-l2{
+  display:block;margin-top:4px;font-size:clamp(44px,8.4vw,86px);letter-spacing:.08em;
+  background:linear-gradient(100deg,#fff6d8,#f9e3a4 34%,#e8bc5e 70%,#fff6d8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 26px rgba(232,188,94,.65)) drop-shadow(0 2px 0 rgba(110,72,16,.55));
+}
+@keyframes titleGlow{
+  0%,100%{filter:drop-shadow(0 0 12px rgba(232,188,94,.4))}
+  50%{filter:drop-shadow(0 0 30px rgba(249,227,164,.8))}
+}
+
+.claim-sub{margin:22px auto 0;max-width:640px;font-size:15px;line-height:1.95;color:#d8d0ee}
+.claim-sub b{color:var(--gold-bright);font-weight:700}
+
+.claim-conds{list-style:none;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:26px 0 0}
+.claim-conds li{
+  display:flex;align-items:center;gap:10px;padding:11px 22px;border-radius:12px;
+  border:1px solid rgba(232,188,94,.35);background:rgba(232,188,94,.08);
+  font-size:15px;color:#f0e9fb;letter-spacing:.04em;
+}
+.claim-conds li i{
+  flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-style:normal;font-size:12px;font-weight:900;color:#1a1205;
+  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
+}
+.claim-conds li b{font-weight:700}
+
+.claim-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:30px;padding:0 54px;height:58px;border-radius:999px;
+  font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.14em;color:#1a1205;
+  background:linear-gradient(135deg,var(--gold-deep),var(--gold) 42%,var(--gold-bright));
+  animation:btnPulse 2s ease-in-out infinite;
+  transition:transform .25s var(--ease);
+}
+.claim-btn:hover{transform:translateY(-3px);color:#1a1205}
+@keyframes btnPulse{
+  0%,100%{box-shadow:0 10px 26px rgba(232,188,94,.4), 0 0 0 1px rgba(249,227,164,.6)}
+  50%{box-shadow:0 16px 44px rgba(249,227,164,.75), 0 0 0 3px rgba(249,227,164,.55)}
+}
+.claim-tip{margin-top:16px;font-size:12px;letter-spacing:.04em;color:rgba(165,156,201,.85)}
+
+.claim-feats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  max-width:900px;margin:34px auto 0;
+}
+.cf-item{
+  position:relative;padding:30px 26px;border-radius:16px;text-align:center;
+  border:1px solid rgba(165,156,201,.14);
+  background:linear-gradient(165deg,rgba(27,20,51,.82),rgba(21,16,39,.55));
+  transition:transform .3s var(--ease),border-color .3s ease,box-shadow .3s ease;
+}
+.cf-item:hover{
+  transform:translateY(-6px);border-color:rgba(232,188,94,.5);
+  box-shadow:0 18px 44px rgba(0,0,0,.45), 0 0 26px rgba(232,188,94,.18);
+}
+.cf-ico{
+  width:56px;height:56px;margin:0 auto 14px;border-radius:16px;
+  display:grid;place-items:center;
+  border:1px solid rgba(232,188,94,.35);
+  background:linear-gradient(135deg,rgba(232,188,94,.22),rgba(249,227,164,.1));
+  box-shadow:0 0 20px rgba(232,188,94,.25);
+}
+.cf-ico svg{width:26px;height:26px;stroke:var(--gold-bright);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cf-item b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.06em;color:var(--gold-bright)}
+.cf-item p{margin-top:8px;font-size:13px;line-height:1.85;color:var(--dim)}
+
+@media (max-width:900px){
+  .claim-sec{padding:68px 0 62px}
+  .claim-card{padding:38px 22px 34px;border-radius:16px}
+  .claim-feats{grid-template-columns:1fr;gap:14px;margin-top:24px}
+  .claim-btn{width:100%;padding:0 20px;font-size:17px}
+  .claim-conds{gap:10px}
+  .claim-conds li{padding:9px 15px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .claim-sec::before,.claim-sparks,.claim-card::after,
+  .claim-flag,.ct-l1,.claim-btn{animation:none}
+}
 </style>
 </head>
 <body>
@@ -694,7 +845,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </a>
     <nav aria-label="主导航">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#intro">游戏介绍</a></li>
+        <li><a href="#claim">顶级福利</a></li>        <li><a href="#intro">游戏介绍</a></li>
         <li><a href="#guide">基础介绍</a></li>
         <li><a href="http://43.248.133.164:81/zc" target="_blank" rel="noopener">游戏注册</a></li>
         <li><a href="http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=f4hJAsGGkT8-wUj4ZO-19RMF1bpDnFRm&authKey=svL1g3dZHKWbmV7hcKBts9Eve6OWSAj6iT%2FNuvdXV4v72mwWGRWk1FslN8Lp%2FhSN&noverify=0&group_code=69027143" target="_blank" rel="noopener">元宝充值</a></li>
@@ -760,6 +911,49 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     </div>
   </div>
 
+</section>
+
+<!-- ===== 免费领取顶级 · 醒目主推 ===== -->
+<section class="claim-sec" id="claim">
+  <div class="claim-sparks" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="claim-card reveal">
+      <span class="claim-flag">开服福利 · 三件达标即领</span>
+      <h2 class="claim-title">
+        <span class="ct-l1">免费领取</span>
+        <span class="ct-l2">顶级神装</span>
+      </h2>
+      <p class="claim-sub">
+        声望 <b>35 万</b> + 修真 <b>大乘</b> + 等级 <b>120 级</b>，三项达成后到祖龙城西找
+        <b>顶级兑换 NPC</b>，花 <b>50 颗传奇之石</b>，直接领走一整套顶级神装
+      </p>
+      <ul class="claim-conds">
+        <li><i>1</i><b>声望 35 万</b></li>
+        <li><i>2</i><b>修真 · 大乘</b></li>
+        <li><i>3</i><b>等级 120 级</b></li>
+      </ul>
+      <a class="claim-btn" href="http://43.248.133.164:81/zc" target="_blank" rel="noopener">立即注册 · 去领顶级</a>
+      <p class="claim-tip">除饰品外整套发放 · 传奇之石在副本小怪与 BOSS 均有掉落</p>
+    </div>
+
+    <div class="claim-feats reveal">
+      <div class="cf-item">
+        <span class="cf-ico"><svg viewBox="0 0 24 24"><path d="M3 15 C7 7 13 4 21 4 C19 10 15 14 9 15 L3 15 Z"/><path d="M6 19 C9 15 13 13 18 13"/></svg></span>
+        <b>独家特效翅膀</b>
+        <p>飞行、行走全程显示，光晕流光不停歇，站街就是最亮的那个</p>
+      </div>
+      <div class="cf-item">
+        <span class="cf-ico"><svg viewBox="0 0 24 24"><path d="M12 2 L7.5 21 M12 2 L16.5 21"/><path d="M12 2 L12 22"/><path d="M8.5 13 L15.5 13"/></svg></span>
+        <b>独家掉落光柱</b>
+        <p>好东西落地就冲天一道光柱，爆了什么一眼就看见，抢都抢得明白</p>
+      </div>
+      <div class="cf-item">
+        <span class="cf-ico"><svg viewBox="0 0 24 24"><path d="M3 18 L5 7 L9.5 12 L12 5 L14.5 12 L19 7 L21 18 Z"/><path d="M3 18 L21 18"/></svg></span>
+        <b>斗罗称号</b>
+        <p>最高一路升到「绝世斗罗」，头顶身份摆出来，比装备更有排面</p>
+      </div>
+    </div>
+  </div>
 </section>
 <!-- ===== 游戏介绍 ===== -->
 <section class="section features" id="intro">
@@ -994,7 +1188,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="f-nav">
         <h4>快速入口</h4>
         <ul>
-          <li><a href="#intro">游戏介绍</a></li>
+          <li><a href="#claim">顶级福利</a></li>        <li><a href="#intro">游戏介绍</a></li>
           <li><a href="#guide">基础介绍</a></li>
           <li><a href="http://43.248.133.164:81/zc" target="_blank" rel="noopener">游戏注册</a></li>
           <li><a href="http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=f4hJAsGGkT8-wUj4ZO-19RMF1bpDnFRm&authKey=svL1g3dZHKWbmV7hcKBts9Eve6OWSAj6iT%2FNuvdXV4v72mwWGRWk1FslN8Lp%2FhSN&noverify=0&group_code=69027143" target="_blank" rel="noopener">元宝充值</a></li>
@@ -1158,7 +1352,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   armTicker();
 
   /* 7.5 导航滚动高亮 */
-  var spyIds = ["intro","guide","register","gold","gallery","download"];
+  var spyIds = ["claim","intro","guide","register","gold","gallery","download"];
   var spyLinks = {};
   spyIds.forEach(function(id){
     var el = document.querySelector('.nav-links a[href="#'+id+'"]');
