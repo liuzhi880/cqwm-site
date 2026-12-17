@@ -671,6 +671,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   color:var(--gold);letter-spacing:.04em;
 }
 .gg-item b{color:var(--text);font-weight:700;letter-spacing:.02em;}
+.gg-warn{
+  display:block;margin-top:7px;padding-left:18px;position:relative;
+  color:#ff6a6a;font-style:normal;font-weight:700;font-size:13px;
+  letter-spacing:.02em;text-shadow:0 0 12px rgba(255,70,70,.28);
+}
+.gg-warn::before{
+  content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;
+  border-radius:2px;background:#ff6a6a;transform:rotate(45deg);
+}
 .gg-sub{margin-top:8px;display:grid;gap:7px;}
 .gg-sub span{display:block;line-height:1.7;}
 @media (max-width:820px){
@@ -1015,7 +1024,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
           <li class="gg-item"><span class="gg-idx">13</span><b>本服特色：</b>独家三件套掉落光柱、斗罗称号、特效翅膀（飞行与行走均显示华丽特效）；累计充值1000点的玩家可领取独一无二的超级翅膀。</li>
           <li class="gg-item"><span class="gg-idx">14</span><b>公共副本：</b>全部为公共副本，无需组队、无需借组；小怪刷新5—10分钟，BOSS刷新30分钟；为保障法系职业稳定发展，低级副本怪物不会主动攻击，法系职业还可使用宠物辅助发展。</li>
           <li class="gg-item"><span class="gg-idx">15</span><b>城西泡点：</b>祖龙城西十字路口每两分钟可获得金币、元神、声望与经验。</li>
-          <li class="gg-item wide"><span class="gg-idx">16</span><b>智能回收：</b>在包裹“快速修理”按钮旁即可打开回收设置，支持自动回收；下副本不再担心垃圾装备占包，挂机也无需回城找NPC售卖，回收功能还附带随身仓库。</li>
+          <li class="gg-item wide"><span class="gg-idx">16</span><b>智能回收：</b>在包裹“快速修理”按钮旁即可打开回收设置，支持自动回收；下副本不再担心垃圾装备占包，挂机也无需回城找NPC售卖，回收功能还附带随身仓库。<em class="gg-warn">注意：魂石也在回收范围内，回收时务必谨慎</em></li>
           <li class="gg-item wide"><span class="gg-idx">17</span><b>帮会收人NPC：</b>帮主在城西门口找到NPC登记后即可自动开启收人，无需再挂小号反复发送邀请；无论何时何地打开帮会都能查看申请入帮成员，由帮主自行通过或拒绝。</li>
         </ul>
       </div>
