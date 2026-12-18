@@ -883,6 +883,56 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .lucky-dot{width:8px;height:8px;border-radius:50%;background:#ff5f5f;box-shadow:0 0 10px #ff5f5f;animation:luckyBlink 1.2s steps(1,end) infinite}
 @keyframes luckyBlink{0%,49%{opacity:1}50%,100%{opacity:.15}}
 
+/* ---- VIP6 特权 · 横条 ---- */
+.vip-bar{
+  position:relative;overflow:hidden;margin:18px auto 0;max-width:900px;
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:26px;
+  padding:22px 30px;border-radius:18px;
+  border:1px solid rgba(198,140,255,.4);
+  background:
+    radial-gradient(120% 180% at 6% 50%,rgba(178,102,255,.3),transparent 60%),
+    radial-gradient(120% 180% at 100% 50%,rgba(249,227,164,.13),transparent 60%),
+    linear-gradient(90deg,#221541,#150f27 55%,#221541);
+  box-shadow:0 20px 48px rgba(0,0,0,.5),inset 0 0 46px rgba(178,102,255,.12);
+}
+.vip-bar::after{
+  content:"";position:absolute;top:0;left:0;width:36%;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(249,227,164,.95),rgba(198,140,255,.95),transparent);
+  animation:vipRun 3.6s linear infinite;
+}
+@keyframes vipRun{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+.vip-l{position:relative;white-space:nowrap}
+.vip-tag{
+  display:inline-block;padding:3px 12px;border-radius:999px;font-size:11px;letter-spacing:.14em;font-weight:800;
+  color:#2a1035;background:linear-gradient(135deg,#efd2ff,#b266ff);
+  box-shadow:0 0 16px rgba(178,102,255,.55);
+}
+.vip-title{
+  display:block;margin:10px 0 0;font-family:var(--serif);font-weight:900;font-size:34px;line-height:1;
+  letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff8e2,#f9e3a4 40%,#e8bc5e 72%,#b8862f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:luckyGlow 3.2s ease-in-out infinite;
+}
+.vip-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin:0;padding:0}
+.vip-chip{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  padding:11px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.03em;color:#ffeec2;
+  border:1px solid rgba(232,188,94,.5);
+  background:linear-gradient(135deg,rgba(232,188,94,.2),rgba(178,102,255,.16));
+  box-shadow:0 0 18px rgba(232,188,94,.14),inset 0 0 14px rgba(255,240,200,.08);
+  animation:vipFloat 3.8s ease-in-out infinite;
+}
+.vip-chip:nth-child(2){animation-delay:.3s}
+.vip-chip:nth-child(3){animation-delay:.6s}
+.vip-chip:nth-child(4){animation-delay:.9s}
+.vip-chip:nth-child(5){animation-delay:1.2s}
+.vip-chip::before{
+  content:"";width:7px;height:7px;border-radius:2px;transform:rotate(45deg);
+  background:var(--gold-bright);box-shadow:0 0 10px rgba(249,227,164,.9);
+}
+@keyframes vipFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+
 @media (max-width:900px){
   .claim-sec{padding:68px 0 62px}
   .claim-card{padding:38px 22px 34px;border-radius:16px}
@@ -895,11 +945,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .lucky-title{font-size:30px}
   .lucky-slogan{font-size:18px;letter-spacing:.06em}
   .lucky-where{white-space:normal;justify-content:center;width:100%;font-size:13px}
+  .vip-bar{grid-template-columns:1fr;gap:16px;padding:22px 20px;text-align:center}
+  .vip-title{font-size:28px}
+  .vip-list{justify-content:center}
+  .vip-chip{padding:10px 14px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   .claim-sec::before,.claim-sparks,.claim-card::after,
   .claim-flag,.ct-l1,.claim-btn,
-  .lucky::before,.lucky-title,.lucky-where,.lucky-dot{animation:none}
+  .lucky::before,.lucky-title,.lucky-where,.lucky-dot,
+  .vip-bar::after,.vip-title,.vip-chip{animation:none}
 }
 </style>
 </head>
@@ -1035,6 +1090,20 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <p class="lucky-desc">手气到位，好东西一次就能带回家；手气没到，全当给下一把攒人品。</p>
       </div>
       <div class="lucky-where"><span class="lucky-dot" aria-hidden="true"></span>抽奖按钮在<b>游戏窗口右上角</b></div>
+    </div>
+
+    <div class="vip-bar reveal">
+      <div class="vip-l">
+        <span class="vip-tag">VIP6 · 至尊档</span>
+        <b class="vip-title">VIP6 特权</b>
+      </div>
+      <ul class="vip-list">
+        <li class="vip-chip">装备回收</li>
+        <li class="vip-chip">自动回收</li>
+        <li class="vip-chip">随身仓库</li>
+        <li class="vip-chip">双倍掉落</li>
+        <li class="vip-chip">双倍经验</li>
+      </ul>
     </div>
   </div>
 </section>
