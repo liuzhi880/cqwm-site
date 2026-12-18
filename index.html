@@ -827,6 +827,62 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .cf-item b{display:block;font-family:var(--serif);font-size:18px;letter-spacing:.06em;color:var(--gold-bright)}
 .cf-item p{margin-top:8px;font-size:13px;line-height:1.85;color:var(--dim)}
 
+/* ---- 幸运大抽奖 · 横条（三件套下方） ---- */
+.lucky{
+  position:relative;overflow:hidden;margin:24px auto 0;max-width:900px;
+  display:grid;grid-template-columns:auto 1px 1fr auto;align-items:center;gap:26px;
+  padding:24px 34px;border-radius:18px;
+  border:1px solid rgba(232,188,94,.45);
+  background:
+    radial-gradient(120% 170% at 0% 50%,rgba(249,227,164,.16),transparent 62%),
+    radial-gradient(120% 170% at 100% 50%,rgba(150,96,255,.2),transparent 62%),
+    linear-gradient(90deg,#1b1330,#120e20 50%,#1b1330);
+  box-shadow:0 20px 48px rgba(0,0,0,.5),inset 0 0 46px rgba(232,188,94,.09);
+}
+.lucky::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,244,214,.16) 50%,transparent 60%);
+  transform:translateX(-130%);animation:luckySweep 4.8s ease-in-out infinite;
+}
+@keyframes luckySweep{0%{transform:translateX(-130%)}52%,100%{transform:translateX(130%)}}
+.lucky-l{position:relative;text-align:center}
+.lucky-badge{
+  display:inline-block;padding:3px 12px;border-radius:999px;font-size:11px;letter-spacing:.16em;
+  color:#2a1c05;font-weight:800;
+  background:linear-gradient(135deg,#f9e3a4,#e8bc5e);
+  box-shadow:0 0 16px rgba(232,188,94,.5);
+}
+.lucky-title{
+  display:block;margin:10px 0 0;font-family:var(--serif);font-weight:900;font-size:38px;line-height:1;
+  letter-spacing:.06em;
+  background:linear-gradient(180deg,#fff8e2,#f9e3a4 42%,#e8bc5e 70%,#b8862f);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:luckyGlow 3.2s ease-in-out infinite;
+}
+@keyframes luckyGlow{
+  0%,100%{filter:drop-shadow(0 0 14px rgba(249,227,164,.32))}
+  50%{filter:drop-shadow(0 0 28px rgba(249,227,164,.66))}
+}
+.lucky-div{position:relative;width:1px;height:64px;background:linear-gradient(180deg,transparent,rgba(232,188,94,.55),transparent)}
+.lucky-mid{position:relative}
+.lucky-slogan{margin:0;font-family:var(--serif);font-size:21px;letter-spacing:.1em;color:#ffeec2;text-shadow:0 0 22px rgba(249,227,164,.4)}
+.lucky-desc{margin-top:8px;font-size:13px;line-height:1.8;color:var(--dim)}
+.lucky-where{
+  position:relative;display:inline-flex;align-items:center;gap:10px;
+  padding:12px 18px;border-radius:12px;white-space:nowrap;
+  font-size:14px;font-weight:700;color:#ffeec2;
+  border:1px solid rgba(232,188,94,.55);
+  background:linear-gradient(135deg,rgba(232,188,94,.2),rgba(232,188,94,.06));
+  animation:luckyPulse 2.4s ease-in-out infinite;
+}
+.lucky-where b{color:#fff6d8}
+@keyframes luckyPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(232,188,94,.45),0 0 18px rgba(232,188,94,.18)}
+  50%{box-shadow:0 0 0 6px rgba(232,188,94,0),0 0 30px rgba(232,188,94,.42)}
+}
+.lucky-dot{width:8px;height:8px;border-radius:50%;background:#ff5f5f;box-shadow:0 0 10px #ff5f5f;animation:luckyBlink 1.2s steps(1,end) infinite}
+@keyframes luckyBlink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+
 @media (max-width:900px){
   .claim-sec{padding:68px 0 62px}
   .claim-card{padding:38px 22px 34px;border-radius:16px}
@@ -834,10 +890,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .claim-btn{width:100%;padding:0 20px;font-size:17px}
   .claim-conds{gap:10px}
   .claim-conds li{padding:9px 15px;font-size:14px}
+  .lucky{grid-template-columns:1fr;gap:16px;padding:22px 20px;text-align:center}
+  .lucky-div{width:64px;height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(232,188,94,.55),transparent)}
+  .lucky-title{font-size:30px}
+  .lucky-slogan{font-size:18px;letter-spacing:.06em}
+  .lucky-where{white-space:normal;justify-content:center;width:100%;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   .claim-sec::before,.claim-sparks,.claim-card::after,
-  .claim-flag,.ct-l1,.claim-btn{animation:none}
+  .claim-flag,.ct-l1,.claim-btn,
+  .lucky::before,.lucky-title,.lucky-where,.lucky-dot{animation:none}
 }
 </style>
 </head>
@@ -960,6 +1022,19 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <b>斗罗称号</b>
         <p>最高一路升到「绝世斗罗」，头顶身份摆出来，比装备更有排面</p>
       </div>
+    </div>
+
+    <div class="lucky reveal">
+      <div class="lucky-l">
+        <span class="lucky-badge">幸运玩法</span>
+        <b class="lucky-title">幸运大抽奖</b>
+      </div>
+      <span class="lucky-div" aria-hidden="true"></span>
+      <div class="lucky-mid">
+        <p class="lucky-slogan">运气也是实力的一部分</p>
+        <p class="lucky-desc">手气到位，好东西一次就能带回家；手气没到，全当给下一把攒人品。</p>
+      </div>
+      <div class="lucky-where"><span class="lucky-dot" aria-hidden="true"></span>抽奖按钮在<b>游戏窗口右上角</b></div>
     </div>
   </div>
 </section>
