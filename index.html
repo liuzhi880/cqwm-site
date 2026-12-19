@@ -914,10 +914,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:luckyGlow 3.2s ease-in-out infinite;
 }
-.vip-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px;margin:0;padding:0}
+.vip-list{list-style:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin:0;padding:0}
 .vip-chip{
   position:relative;display:inline-flex;align-items:center;gap:8px;
-  padding:11px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:.03em;color:#ffeec2;
+  padding:10px 13px;border-radius:999px;font-size:13.5px;font-weight:700;letter-spacing:.03em;color:#ffeec2;white-space:nowrap;
   border:1px solid rgba(232,188,94,.5);
   background:linear-gradient(135deg,rgba(232,188,94,.2),rgba(178,102,255,.16));
   box-shadow:0 0 18px rgba(232,188,94,.14),inset 0 0 14px rgba(255,240,200,.08);
@@ -927,6 +927,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .vip-chip:nth-child(3){animation-delay:.6s}
 .vip-chip:nth-child(4){animation-delay:.9s}
 .vip-chip:nth-child(5){animation-delay:1.2s}
+.vip-chip:nth-child(6){animation-delay:1.5s}
 .vip-chip::before{
   content:"";width:7px;height:7px;border-radius:2px;transform:rotate(45deg);
   background:var(--gold-bright);box-shadow:0 0 10px rgba(249,227,164,.9);
@@ -1103,6 +1104,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <li class="vip-chip">随身仓库</li>
         <li class="vip-chip">双倍掉落</li>
         <li class="vip-chip">双倍经验</li>
+        <li class="vip-chip">送首冲礼包</li>
       </ul>
     </div>
   </div>
